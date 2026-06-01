@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next Email Auth
 
-## Getting Started
+Aplicacion full stack hecha con Next.js App Router y TypeScript. Permite registrar usuarios, iniciar sesion con JWT en cookie httpOnly, entrar a un dashboard privado y enviar un correo de bienvenida cuando se crea una cuenta.
 
-First, run the development server:
+## Tecnologias
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Next.js App Router
+- TypeScript
+- MongoDB y Mongoose
+- bcryptjs para hashear passwords
+- jsonwebtoken para JWT
+- Cookies httpOnly
+- Nodemailer para correos
+- HeroUI y Tailwind CSS para la interfaz
+
+## Funcionalidad
+
+- Registro de usuario con `name`, `email` y `password`.
+- Password guardado hasheado en MongoDB.
+- Correo de bienvenida automatico al registrarse.
+- Login con JWT firmado.
+- Token guardado en cookie httpOnly.
+- Dashboard privado protegido.
+- Logout eliminando la cookie.
+- API REST lista para probar con Postman.
+
+## Rutas de la pagina
+
+- `/`: pantalla inicial.
+- `/register`: formulario para crear cuenta.
+- `/login`: formulario de inicio de sesion.
+- `/dashboard`: pagina privada del usuario autenticado.
+
+## API REST
+
+### Registrar usuario
+
+`POST /api/auth/register`
+
+```json
+{
+  "name": "Ada Lovelace",
+  "email": "ada@example.com",
+  "password": "secret123"
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Si el registro funciona, se guarda el usuario y se intenta enviar el correo de bienvenida.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Login
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`POST /api/auth/login`
 
-## Learn More
+```json
+{
+  "email": "ada@example.com",
+  "password": "secret123"
+}
+```
 
-To learn more about Next.js, take a look at the following resources:
+Si las credenciales son correctas, la respuesta crea la cookie httpOnly `auth_token`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Usuario autenticado
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`GET /api/user`
 
-## Deploy on Vercel
+Devuelve el usuario autenticado usando la cookie `auth_token`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Enviar email manual
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`POST /api/email`
+
+Requiere estar autenticado.
+
+```json
+{
+  "to": "destino@example.com",
+  "name": "Ada",
+  "subject": "Bienvenido"
+}
+```
+
+### Logout
+
+`POST /api/auth/logout`
+
+Elimina la cookie de autenticacion.
+
+## Variables de entorno
+
+Crea un archivo `.env` o `.env.local` con tus valores reales:
+
+```env
+MONGODB_URI=mongodb+srv://usuario:password@cluster.mongodb.net/next-email?retryWrites=true&w=majority
+JWT_SECRET=una_clave_larga_y_segura
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=tu-correo@gmail.com
+SMTP_PASS=tu_password_de_aplicacion
+MAIL_FROM="Mi App <tu-correo@gmail.com>"
+```
+
+Para Gmail, `SMTP_PASS` debe ser una contraseña de aplicacion, no la contraseña normal de tu correo.
+
+## Ejecutar el proyecto
+
+```bash
+npm install
+npm run dev
+```
+
+Abre:
+
+```txt
+http://localhost:3000
+```
+
+## Verificacion
+
+```bash
+npm run lint
+npm run build
+```
+
+## Flujo esperado
+
+1. Entra a `/register`.
+2. Crea una cuenta.
+3. La app guarda el usuario en MongoDB.
+4. La app envia un correo de bienvenida.
+5. La app inicia sesion automaticamente y abre `/dashboard`.
+6. Desde el dashboard puedes cerrar sesion con `Logout`.
