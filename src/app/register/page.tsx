@@ -12,6 +12,7 @@ import {
   Label,
   TextField,
 } from "@heroui/react";
+import { WithIcons } from "@/components/switch";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -63,50 +64,55 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-6 py-12">
-      <Card className="w-full max-w-md border border-slate-200 bg-white text-slate-950 shadow-sm">
+    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-6 py-12 dark:bg-slate-950">
+      <Card className="w-full max-w-md border border-slate-200 bg-white text-slate-950 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white">
         <CardContent className="p-8">
           <div className="mb-8">
-            <p className="text-sm font-semibold uppercase tracking-wide text-teal-700">
-              Nueva cuenta
-            </p>
-            <h1 className="mt-2 text-3xl font-semibold text-slate-950">
+            <div className="mb-8 flex items-center justify-between">
+              <p className="text-sm font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-300">
+                Nueva cuenta
+              </p>
+
+              <WithIcons />
+            </div>
+
+            <h1 className="mt-2 text-3xl font-semibold text-slate-950 dark:text-white">
               Registrate
             </h1>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
               Crea tu usuario y recibe un correo de bienvenida.
             </p>
           </div>
 
           <form className="space-y-5" onSubmit={handleSubmit}>
             <TextField isRequired name="name" type="text">
-              <Label className="text-sm font-medium text-slate-800">
+              <Label className="text-sm font-medium text-slate-800 dark:text-slate-200">
                 Nombre
               </Label>
               <Input
                 autoComplete="name"
-                className="bg-white text-slate-950 placeholder:text-slate-500"
+                className="bg-white text-slate-950 placeholder:text-slate-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-400"
                 minLength={2}
                 placeholder="Tu nombre"
               />
             </TextField>
 
             <TextField isRequired name="email" type="email">
-              <Label className="text-sm font-medium text-slate-800">Email</Label>
+              <Label className="text-sm font-medium text-slate-800 dark:text-slate-200">Email</Label>
               <Input
                 autoComplete="email"
-                className="bg-white text-slate-950 placeholder:text-slate-500"
+                className="bg-white text-slate-950 placeholder:text-slate-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-400"
                 placeholder="tu@email.com"
               />
             </TextField>
 
             <TextField isRequired name="password" type="password">
-              <Label className="text-sm font-medium text-slate-800">
+              <Label className="text-sm font-medium text-slate-800 dark:text-slate-200">
                 Password
               </Label>
               <Input
                 autoComplete="new-password"
-                className="bg-white text-slate-950 placeholder:text-slate-500"
+                className="bg-white text-slate-950 placeholder:text-slate-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-400"
                 minLength={6}
                 placeholder="Minimo 6 caracteres"
               />
@@ -129,9 +135,9 @@ export default function RegisterPage() {
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-600">
+          <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-300">
             Ya tienes cuenta?{" "}
-            <Link className="font-semibold text-teal-700" href="/login">
+            <Link className="font-semibold text-teal-700 dark:text-teal-300" href="/login">
               Inicia sesion
             </Link>
           </p>

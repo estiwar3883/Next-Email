@@ -17,7 +17,7 @@ export default function LogoutButton() {
 
   return (
     <Button
-      className="text-slate-800"
+      className="text-slate-800 dark:border-slate-700 dark:text-slate-100"
       isDisabled={loading}
       onClick={handleLogout}
       type="button"
